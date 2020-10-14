@@ -70,7 +70,7 @@ For a basic ml-git repository, you need to add a remote repository for metadata 
 
 ```
 $ ml-git dataset remote add git@github.com:example/your-mlgit-datasets.git
-$ ml-git store add mlgit-datasets --credentials=mlgit --endpoint-url=<minio-endpoint-url>
+$ ml-git repository store add mlgit-datasets --credentials=mlgit --endpoint-url=<minio-endpoint-url>
 ```
 
 After that initialize the metadata repository.
@@ -121,6 +121,7 @@ To create and upload a dataset to a store, you must be in an already initialized
 
 Ml-git expects any dataset to be specified under _dataset/_ directory of your project and it expects a specification file with the name of the dataset.
 
+Linux
 ```
 $ mkdir -p dataset/imagenet8
 $ echo "
@@ -134,6 +135,19 @@ dataset:
   name: imagenet8
   version: 1
 " > dataset/imagenet8/imagenet8.spec
+```
+Windows
+```
+$ mkdir dataset\imagenet8
+$ echo dataset: >> dataset\imagenet8\imagenet8.spec
+$ echo   categories: >> dataset\imagenet8\imagenet8.spec
+$ echo     - computer-vision >> dataset\imagenet8\imagenet8.spec
+$ echo     - images >> dataset\imagenet8\imagenet8.spec
+$ echo   mutability: strict >> dataset\imagenet8\imagenet8.spec
+$ echo   manifest: >> dataset\imagenet8\imagenet8.spec
+$ echo     store: s3h://mlgit-datasets >> dataset\imagenet8\imagenet8.spec
+$ echo   name: test >> dataset\imagenet8\imagenet8.spec
+$ echo   version: 1 >> dataset\imagenet8\imagenet8.spec
 ```
 
 There are 5 main items in the spec file:
@@ -330,6 +344,7 @@ config:
 
 Now, you can create your first labels set for say mscoco. ml-git expects any labels set to be specified under _labels/_ directory of your project and it expects a specification file with the name of the _labels_.
 
+Linux
 ```
 $ mkdir -p labels/mscoco-captions
 $ echo "
@@ -345,6 +360,19 @@ labels:
 " > labels/mscoco-captions/mscoco-captions.spec
 ```
 
+Windows
+```
+$ mkdir labels\mscoco-captions
+$ echo labels: >> labels\mscoco-captions\mscoco-captions.spec
+$ echo   categories: >> labels\mscoco-captions\mscoco-captions.spec
+$ echo     - computer-vision >> labels\mscoco-captions\mscoco-captions.spec
+$ echo     - captions >> labels\mscoco-captions\mscoco-captions.spec
+$ echo   mutability: strict >> labels\mscoco-captions\mscoco-captions.spec
+$ echo   manifest: >> labels\mscoco-captions\mscoco-captions.spec
+$ echo     store: s3h://mlgit-muniz >> labels\mscoco-captions\mscoco-captions.spec
+$ echo   name: mscoco-captions >> labels\mscoco-captions\mscoco-captions.spec
+$ echo   version: 1 >> labels\mscoco-captions\mscoco-captions.spec
+```
 There are 4 main items in the spec file:
 1. __name__: it's the name of the labels
 2. __version__: the version should be incremented each time there is new version pushed into ml-git
